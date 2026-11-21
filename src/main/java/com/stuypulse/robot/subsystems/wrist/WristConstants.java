@@ -32,7 +32,7 @@ interface WristConstants {
         Angle WRIST_PITCH_MIN_ANGLE = Degrees.of(0.0);
         Angle WRIST_ROLL_MAX_ANGLE = Degrees.of(90.0);
         Angle WRIST_PITCH_MAX_ANGLE = Degrees.of(90.0);
-        Distance WRIST_ARM_LENGTH = Meters.of(0.2);
+        Distance WRIST_ARM_LENGTH = Meters.of(0.127);
         Mass WRIST_MASS = Kilograms.of(0.2129169842);
         MomentOfInertia WRIST_MOI =
                 KilogramSquareMeters.of(
