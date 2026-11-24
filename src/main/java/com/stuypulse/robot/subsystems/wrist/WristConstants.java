@@ -39,7 +39,7 @@ interface WristConstants {
                         SingleJointedArmSim.estimateMOI(
                                 WRIST_ARM_LENGTH.in(Meters), WRIST_MASS.in(Kilograms)));
 
-        double WRIST_GEAR_RATIO = 1.0;
+        double WRIST_GEAR_RATIO = 18 / 40;
     }
 
     public interface DeviceIDs {
