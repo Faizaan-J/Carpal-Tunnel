@@ -5,8 +5,8 @@
 /***************************************************************/
 package com.stuypulse.robot.subsystems.wrist;
 
-import com.ctre.phoenix6.controls.PositionVoltage;
-import com.ctre.phoenix6.controls.VoltageOut;
+import com.ctre.phoenix6.controls.MotionMagicVoltage;
+// import com.ctre.phoenix6.controls.VoltageOut;
 import com.stuypulse.robot.subsystems.wrist.WristConstants.WristMotorConfigs;
 import com.stuypulse.robot.util.talonfx.logged.LoggedTalonFX;
 import edu.wpi.first.units.measure.Angle;
@@ -15,10 +15,10 @@ public abstract class WristIOBase implements WristIO {
     public final LoggedTalonFX motorLeft;
     private final LoggedTalonFX motorRight;
 
-    private final PositionVoltage leftPositionController;
-    private final VoltageOut leftVoltageController;
-    private final PositionVoltage rightPositionController;
-    private final VoltageOut rightVoltageController;
+    private final MotionMagicVoltage leftPositionController;
+    // private final VoltageOut leftVoltageController;
+    private final MotionMagicVoltage rightPositionController;
+    // private final VoltageOut rightVoltageController;
 
     public WristIOBase(LoggedTalonFX motorLeft, LoggedTalonFX motorRight) {
         this.motorLeft = motorLeft;
@@ -27,10 +27,10 @@ public abstract class WristIOBase implements WristIO {
         WristMotorConfigs.LEFT_MOTOR_CONFIG.configure(motorLeft);
         WristMotorConfigs.RIGHT_MOTOR_CONFIG.configure(motorRight);
 
-        leftPositionController = new PositionVoltage(0).withEnableFOC(true);
-        leftVoltageController = new VoltageOut(0).withEnableFOC(true);
-        rightPositionController = new PositionVoltage(0).withEnableFOC(true);
-        rightVoltageController = new VoltageOut(0).withEnableFOC(true);
+        leftPositionController = new MotionMagicVoltage(0).withEnableFOC(true);
+        // leftVoltageController = new VoltageOut(0).withEnableFOC(true);
+        rightPositionController = new MotionMagicVoltage(0).withEnableFOC(true);
+        // rightVoltageController = new VoltageOut(0).withEnableFOC(true);
     }
 
     @Override
@@ -46,8 +46,8 @@ public abstract class WristIOBase implements WristIO {
                 Angle leftTarget = outputs.wristTargetPitch.plus(outputs.wristTargetRoll);
                 Angle rightTarget = outputs.wristTargetPitch.minus(outputs.wristTargetRoll);
 
-                motorLeft.setControl(leftPositionController.withPosition(leftTarget));
-                motorRight.setControl(rightPositionController.withPosition(rightTarget));
+                motorLeft.setControl(leftPositionController);
+                motorRight.setControl(rightPositionController);
             }
 
             // case VOLTAGE -> {
