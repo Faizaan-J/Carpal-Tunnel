@@ -21,7 +21,7 @@ public interface WristIO {
 
     public static enum WristIOOutputMode {
         POSITION,
-        VOLTAGE,
+        // VOLTAGE,
         STOP
     }
 
