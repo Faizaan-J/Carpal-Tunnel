@@ -68,15 +68,15 @@ public class Wrist extends PeriodicSubsystem {
     private Angle getRollDelta(Angle target, Angle current) {
         double delta = Math.IEEEremainder(target.minus(current).in(Degrees), 360.0);
 
-        double min = WristSettings.ROLL_MIN.in(Degrees);
-        double max = WristSettings.ROLL_MAX.in(Degrees);
-        double currentDeg = current.in(Degrees);
+        // double min = WristSettings.ROLL_MIN.in(Degrees);
+        // double max = WristSettings.ROLL_MAX.in(Degrees);
+        // double currentDeg = current.in(Degrees);
 
-        if (currentDeg + delta > max) {
-            delta -= 360;
-        } else if (currentDeg + delta < min) {
-            delta += 360;
-        }
+        // if (currentDeg + delta > max) {
+        //     delta -= 360;
+        // } else if (currentDeg + delta < min) {
+        //     delta += 360;
+        // }
 
         return current.plus(Degrees.of(delta));
     }
