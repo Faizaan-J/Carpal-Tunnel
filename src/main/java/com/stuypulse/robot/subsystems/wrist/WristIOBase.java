@@ -50,16 +50,16 @@ public abstract class WristIOBase implements WristIO {
                 motorRight.setControl(rightPositionController.withPosition(rightTarget));
             }
 
-            case VOLTAGE -> {
-                motorLeft.setControl(
-                        leftVoltageController.withOutput(
-                                outputs.wristTargetPitchVoltage.plus(
-                                        outputs.wristTargetRollVoltage)));
-                motorRight.setControl(
-                        rightVoltageController.withOutput(
-                                outputs.wristTargetPitchVoltage.minus(
-                                        outputs.wristTargetRollVoltage)));
-            }
+            // case VOLTAGE -> {
+            //     motorLeft.setControl(
+            //             leftVoltageController.withOutput(
+            //                     outputs.wristTargetPitchVoltage.plus(
+            //                             outputs.wristTargetRollVoltage)));
+            //     motorRight.setControl(
+            //             rightVoltageController.withOutput(
+            //                     outputs.wristTargetPitchVoltage.minus(
+            //                             outputs.wristTargetRollVoltage)));
+            // }
 
             case STOP -> {
                 motorLeft.stopMotor();
