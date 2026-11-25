@@ -67,4 +67,10 @@ public abstract class WristIOBase implements WristIO {
             }
         }
     }
+
+    @Override
+    public void seedPosition(Angle pitch, Angle roll) {
+        motorLeft.setPosition(pitch.plus(roll));
+        motorRight.setPosition(pitch.minus(roll));
+    }
 }
